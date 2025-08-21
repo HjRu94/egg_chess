@@ -29,7 +29,7 @@ fn draw_grid(x: f32, y: f32) {
     }
 }
 
-pub fn update_board(x: f32, y: f32, board: &mut Board) {
+fn update_board(x: f32, y: f32, board: &mut Board) {
     if !is_mouse_button_pressed(MouseButton::Left) {
         return;
     }
@@ -56,7 +56,7 @@ pub fn update_board(x: f32, y: f32, board: &mut Board) {
     board.set(row.expect("this shouldn't happen"),col.expect("this shouldn't happen"), Piece::next(current_piece));
 }
 
-pub fn draw_board(x: f32, y: f32, board: &Board) {
+fn draw_board(x: f32, y: f32, board: &Board) {
     for i in 0..3 {
         for j in 0..3 {
             let piece_x = x + (j as f32 + 0.5) * SQUARE_SIZE;

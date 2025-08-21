@@ -109,39 +109,12 @@ fn possible_moves(board: &Board) -> Vec<Board> {
     moves
 }
 
-fn print_board(board: &Board) {
-    for i in 0..3 {
-        for j in 0..3 {
-            if board.board[i][j] == Some(Piece::Whole) {
-                print!("H");
-            }
-            if board.board[i][j] == Some(Piece::Half) {
-                print!("h");
-            }
-            if board.board[i][j] == Some(Piece::Shell) {
-                print!("s");
-            }
-            if board.board[i][j] == None {
-                print!(".");
-            }
-            print!(" ")
-        }
-        println!("")
-    }
-}
-
 #[derive(Clone, Copy)]
 pub struct MinMaxResult {
     board: Board,
     score: bool
 }
 impl MinMaxResult {
-    pub fn new() -> Self {
-        return MinMaxResult{
-            board: Board::new([[None; 3]; 3]),
-            score: true
-        }
-    }
     pub fn get_board(&self) -> Board {
         return self.board;
     }
